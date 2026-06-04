@@ -1,0 +1,66 @@
+
+
+/* Tüm hero alanını kaplayan ana kutu */
+.hero-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Sayfa yüksekliğinin %100'ünü kaplasın */
+  background-color: #f8f9fa; /* Hafif modern bir gri arka plan */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  padding: 0 20px;
+}
+
+
+/* Yazıların durduğu iç kutu */
+.hero-content {
+  max-width: 800px;
+}
+
+/* Büyük karşılama başlığı */
+.hero-content h1 {
+  font-size: 3rem;
+  color: #2d3748;
+  margin-bottom: 10px;
+}
+
+/* İsminin öne çıkması için renkli alan */
+.highlight {
+  color: #3b82f6; /* Modern Angular mavisi */
+}
+
+/* Unvan başlığı */
+.hero-content h2 {
+  font-size: 1.8rem;
+  color: #4a5568;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Kısa açıklama yazısı */
+.hero-desc {
+  font-size: 1.2rem;
+  color: #718096;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Şık etkileşim butonu */
+.hero-btn {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease; /* Geçişlerin yumuşak olması için */
+}
+
+/* Fareyle butonun üzerine gelindiğinde (Hover efekti) */
+.hero-btn:hover {
+  background-color: #2563eb; /* Rengi biraz koyulaşsın */
+  transform: translateY(-2px); /* Hafif yukarı zıplama efekti */
+}

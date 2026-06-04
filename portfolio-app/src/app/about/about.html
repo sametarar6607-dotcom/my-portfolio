@@ -1,0 +1,31 @@
+<div class="tabs-container">
+    <button [class.active]="'giris'" (click)="activeTab='giris'">Hakkımda</button>
+    <button [class.active]="'egitim'" (click)="activeTab='egitim'">Eğitim</button>
+     <button [class.active]="'deneyim'" (click)="activeTab='deneyim'">Deneyim</button>
+
+</div>
+
+<div class="tab-panel" *ngIf="activeTab==='giris'">
+<h3>Giriş</h3>
+<p>Merhaba, ben Samet. Bilişim Teknolojileri alanı, Yazılım Geliştirme dalı lise son sınıf öğrencisiyim. 
+Haziran 2026'da mezun oluyorum. Eğitim hayatım boyunca ve zorunlu staj dönemimde <b>Angular ve .NET Core</b> teknolojilerine odaklanarak kendimi geliştirdim.
+ Web geliştirme süreçlerinde ve veri yönetiminde pratik çözümler üretmeyi seviyor, 
+    kodun temiz ve işlevsel olmasına dikkat ediyorum.</p>
+
+
+</div>
+<div class="tap-panel" *ngIf="activeTab==='egitim'">
+<div class="Education-card" *ngFor="let item of educationList">
+    <li>{{item.school}} </li></div>
+</div>
+
+<div class="tap-panel" *ngIf="activeTab==='deneyim'">
+<h3>Deneyim</h3>
+    <ul type="disc">
+<li></li>
+    <ul type="circle">
+        <li>Alan:<b>Bilişim Teknolojileri</b></li>
+        <li>Dal:<b>Yazılım Geliştirme</b></li>
+    </ul>
+</ul>
+</div>

@@ -1,0 +1,31 @@
+<div class="projects-section">
+  <h2>Yaptığım Projeler</h2>
+  <p class="section-subtitle">Geliştirdiğim ve üzerinde çalıştığım teknik çalışmalarım</p>
+
+  <div class="projects-grid">
+    <div class="project-card" *ngFor="let project of myProjects">
+      
+      <h3>{{ project.title }}</h3>
+      <p class="short-desc">{{ project.shortDescription }}</p>
+      
+<div class="tech-tags">
+  <!-- [ngClass] sayesinde her teknolojiye adına uygun renk sınıfını otomatik atıyoruz -->
+  <span *ngFor="let tech of project.technologies" 
+        class="tag" 
+        [ngClass]="getTechClass(tech)">
+    {{ tech }}
+  </span>
+</div>
+
+      <button class="detail-btn" (click)="toggleProjectDetails(project)">
+        {{ project.isDetailVisible ? 'Detayları Gizle' : 'Detayları Göster' }}
+      </button>
+
+      <div class="hidden-details" *ngIf="project.isDetailVisible">
+        <h4>Proje Detayı:</h4>
+        <p>{{ project.longDescription }}</p>
+      </div>
+
+    </div>
+  </div>
+</div>

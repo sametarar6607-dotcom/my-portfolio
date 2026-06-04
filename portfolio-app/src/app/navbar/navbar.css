@@ -1,0 +1,87 @@
+.custom-navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9); /* Transparan Beyaz */
+  backdrop-filter: blur(10px); /* Arkadaki içeriği hafif buğulayan cam efekti */
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(30, 58, 138, 0.04); /* Çok hafif modern alt gölge */
+  border-bottom: 1px solid rgba(30, 58, 138, 0.05);
+  z-index: 1000;
+  padding: 18px 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+/* Yazı Tabanlı Premium Logo Ayarı */
+.navbar-logo {
+  font-size: 1.6rem;
+  font-weight: 800; /* Ekstra Kalın */
+  color: #0f172a; /* Koyu Slate Siyah */
+  text-decoration: none;
+  letter-spacing: -1px; /* Harfleri birbirine yaklaştırarak logo havası verdik */
+  transition: color 0.3s ease;
+}
+
+/* Logonun sonundaki noktayı mavi yapıyoruz */
+.navbar-logo span {
+  color: #2563eb; /* Portfolyom yazsının sonundaki . nın cssi */
+  font-size: 1.8rem;
+}
+
+/* Menü Linkleri */
+.navbar-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-item {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b; /* Pasif gri-mavi tonu */
+  text-decoration: none;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+/* Aktif Sayfa Linki (Angular buraya active sınıfı eklediğinde tetiklenir) */
+.nav-item.active {
+  color: #2563eb; /* Canlı Mavi */
+}
+
+/* Üzerine Gelindiğinde (Hover) Renk Değişimi */
+.nav-item:hover {
+  color: #1e3a8a; /* Koyu Mavi */
+}
+
+/* 🌟 ALT ÇİZGİ ANİMASYONU: Linklerin altına tatlı bir çizgi efekti */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #2563eb; /* Mavi çizgi */
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Fareyle üzerine gelince çizgi soldan sağa doğru uzar */
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Aktif olan sayfanın alt çizgisi hep açık kalır */
+.nav-item.active::after {
+  width: 100%;
+}
