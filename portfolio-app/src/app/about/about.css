@@ -1,0 +1,69 @@
+.about-main-box {
+  display: flex;             /* Sol menü ve sağ içeriği yan yana dizer */
+  gap: 35px;                 /* Aralarındaki modern nefes boşluğu */
+  max-width: 850px;          /* İstediğin kompakt paragraf kutusu genişliği */
+  margin: 60px auto;         /* Üstten 60px boşluk bırakır, sağdan soldan otomatik ORTALAR */
+  padding: 30px;             /* Kutunun içindeki yazıların kenara yapışmasını engeller */
+  background-color: #ffffff; /* Kutunun içi bembeyaz olur */
+  border: 1px solid #e2e8f0; /* Hafif modern bir çerçeve */
+  border-radius: 16px;       /* Yumuşatılmış şık köşeler */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Sayfadan yukarıda duruyormuş hissi veren tatlı gölge */
+}
+
+
+/* 2. SOL BUTON MENÜSÜ */
+.tabs-sidebar {
+  display: flex;
+  flex-direction: column;    /* Butonları alt alta dizer */
+  gap: 10px;                 /* Butonların kendi arasındaki boşluk */
+  flex: 0 0 180px;           /* Sol menünün genişliğini 180 piksele sabitler */
+}
+
+.tabs-sidebar button {
+  background-color: #f8f9fa; /* Hafif grimsi soft arka plan */
+  border: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #4a5568;
+  text-align: left;          /* Yazıları sola yaslar */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tabs-sidebar button:hover {
+  background-color: #edf2f7;
+  transform: translateX(3px); /* Üzerine gelince çok hafif sağa kaysın (şovalye efekti) */
+}
+
+/* AKTİF BUTON: O an seçili olan butonun tasarımı */
+.tabs-sidebar button.active {
+  background-color: #ffffff;
+  color: #3182ce;            /* Modern portfolyo mavisi */
+  border-color: #3182ce;
+  font-weight: 600;
+}
+
+/* 3. SAĞ İÇERİK ALANI */
+.tabs-content-area {
+  flex: 1;                   /* Sol menüden kalan tüm yatay genişliği kaplar */
+}
+
+.tab-panel h3 {
+  margin-top: 0;
+  font-size: 1.4rem;
+  color: #1a202c;
+  border-bottom: 2px solid #edf2f7; /* Başlığın altına şık bir çizgi */
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* Kartların alt alta binişmesini engelleme */
+.education-card, .experience-card {
+  margin-bottom: 25px;
+}
+.tab-panel p {
+  line-height: 1.6;
+  color: #4a5568;
+}

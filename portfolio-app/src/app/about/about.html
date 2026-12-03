@@ -1,31 +1,57 @@
-<div class="tabs-container">
-    <button [class.active]="'giris'" (click)="activeTab='giris'">Hakkımda</button>
-    <button [class.active]="'egitim'" (click)="activeTab='egitim'">Eğitim</button>
-     <button [class.active]="'deneyim'" (click)="activeTab='deneyim'">Deneyim</button>
+<div class="about-main-box">
 
-</div>
+  <div class="tabs-sidebar">
+    <button [class.active]="activeTab === 'giris'" (click)="activeTab = 'giris'">Hakkımda</button>
+    <button [class.active]="activeTab === 'egitim'" (click)="activeTab = 'egitim'">Eğitim</button>
+    <button [class.active]="activeTab === 'deneyim'" (click)="activeTab = 'deneyim'">Deneyim</button>
+      <button [class.active]="activeTab === 'iletisim'" (click)="activeTab = 'deneyim'">İletişim</button>
 
-<div class="tab-panel" *ngIf="activeTab==='giris'">
-<h3>Giriş</h3>
-<p>Merhaba, ben Samet. Bilişim Teknolojileri alanı, Yazılım Geliştirme dalı lise son sınıf öğrencisiyim. 
-Haziran 2026'da mezun oluyorum. Eğitim hayatım boyunca ve zorunlu staj dönemimde <b>Angular ve .NET Core</b> teknolojilerine odaklanarak kendimi geliştirdim.
- Web geliştirme süreçlerinde ve veri yönetiminde pratik çözümler üretmeyi seviyor, 
-    kodun temiz ve işlevsel olmasına dikkat ediyorum.</p>
+  </div>
 
+  <div class="tabs-content-area">
+    
+    <div class="tab-panel" *ngIf="activeTab==='giris'">
+      <h3>Giriş</h3>
+      <p>{{ aboutText }}</p> </div>
 
-</div>
-<div class="tap-panel" *ngIf="activeTab==='egitim'">
-<div class="Education-card" *ngFor="let item of educationList">
-    <li>{{item.school}} </li></div>
-</div>
+    <div class="tab-panel" *ngIf="activeTab==='egitim'">
+      <h3>Eğitim Hayatım</h3>
+      <div class="education-card" *ngFor="let item of educationList">
+        <p><strong>{{ item.title }}</strong></p>
+        <ul type="disc">
+          <li>{{ item.school }} ({{ item.years }})</li>
+          <ul type="circle">
+            <li>Alan: {{ item.area }}</li>
+            <li>Dal: {{ item.department }}</li>
+          </ul>
+        </ul>
+      </div>
+    </div>
 
-<div class="tap-panel" *ngIf="activeTab==='deneyim'">
-<h3>Deneyim</h3>
-    <ul type="disc">
-<li></li>
-    <ul type="circle">
-        <li>Alan:<b>Bilişim Teknolojileri</b></li>
-        <li>Dal:<b>Yazılım Geliştirme</b></li>
-    </ul>
-</ul>
-</div>
+    <div class="tab-panel" *ngIf="activeTab==='deneyim'">
+      <h3>İş ve Staj Deneyimi</h3>
+      <div class="experience-card" *ngFor="let item of experienceList">
+        <ul type="disc">
+          <li><strong>{{ item.company }}</strong> - <i>{{ item.role }}</i></li>
+          <ul type="circle">
+            <li>Dönem: {{ item.period }}</li>
+            <li>Açıklama: {{ item.description }}</li>
+          </ul>
+        </ul>
+      </div>
+    </div>
+
+     <div class="tab-panel" *ngIf="activeTab==='iletisim'">
+      <h3> İletişim Bilgilerim </h3>
+      <div class="experience-card" *ngFor="let item of experienceList">
+        <ul type="disc">
+          <li><strong>{{ item.company }}</strong> - <i>{{ item.role }}</i></li>
+          <ul type="circle">
+            <li>Dönem: {{ item.period }}</li>
+            <li>Açıklama: {{ item.description }}</li>
+          </ul>
+        </ul>
+      </div>
+    </div>
+
+  </div> </div>

@@ -1,0 +1,36 @@
+.social-strip {
+  width: 100%;
+  background-color: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  padding: 8px 0; /* Şeridi daralttık (15px'ten 8px'e düşürdük) */
+  display: flex;
+  justify-content: center;
+  gap: 25px; 
+  
+  /* Ekranın en altına yapıştırmak için kritik kodlar: */
+  position: fixed; 
+  bottom: 0; 
+  left: 0;
+  z-index: 10; /* Başka elemanların altında kalmasını engeller */
+}
+
+.social-icon {
+  color: #6b7280;
+  font-size: 1.5rem; /* İkon boyutunu belirler (yaklaşık 24px) */
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* GitHub ikonunun üzerine gelindiğinde kendi marka rengi olan siyaha döner */
+.social-icon:hover .fa-github {
+  color: #181717; 
+  transform: translateY(-2px);
+}
+
+/* LinkedIn ikonunun üzerine gelindiğinde kendi marka rengi olan maviye döner */
+.social-icon:hover .fa-linkedin {
+  color: #0a66c2; 
+  transform: translateY(-2px);
+}

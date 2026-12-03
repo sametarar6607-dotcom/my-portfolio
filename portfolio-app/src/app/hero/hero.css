@@ -1,66 +1,95 @@
-
-
-/* Tüm hero alanını kaplayan ana kutu */
+/* Ana kapsayıcıya modern bir font atıyoruz */
 .hero-container {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  height: 100vh; /* Sayfa yüksekliğinin %100'ünü kaplasın */
-  background-color: #f8f9fa; /* Hafif modern bir gri arka plan */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   text-align: center;
-  padding: 0 20px;
+  padding: 60px 20px;
+  color: #1f2937; /* Yazıların simsiyah olup göz yormaması için koyu gri */
 }
 
-
-/* Yazıların durduğu iç kutu */
-.hero-content {
-  max-width: 800px;
-}
-
-/* Büyük karşılama başlığı */
+/* Başlıkları büyütüp kalınlaştırıyoruz */
 .hero-content h1 {
-  font-size: 3rem;
-  color: #2d3748;
+  font-size: 2.5rem; /* İsminin olduğu kısmı büyütür */
+  font-weight: 700;
   margin-bottom: 10px;
 }
 
-/* İsminin öne çıkması için renkli alan */
-.highlight {
-  color: #3b82f6; /* Modern Angular mavisi */
-}
-
-/* Unvan başlığı */
 .hero-content h2 {
-  font-size: 1.8rem;
-  color: #4a5568;
-  margin-bottom: 20px;
+  font-size: 1.5rem; /* Unvan kısmını ayarlar */
   font-weight: 500;
+  color: #4b5563; /* Biraz daha soft bir gri */
+  margin-bottom: 15px;
 }
 
-/* Kısa açıklama yazısı */
+/* Açıklama metnini okunabilir boyuta getiriyoruz */
 .hero-desc {
-  font-size: 1.2rem;
-  color: #718096;
+  font-size: 1.1rem;
+  max-width: 600px; /* Çok uzayıp satırı bozmaması için sınır */
   line-height: 1.6;
-  margin-bottom: 30px;
+  color: #6b7280;
+}
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
-/* Şık etkileşim butonu */
+.highlight {
+  color: #3b82f6;
+}
+
 .hero-btn {
+  margin-top: 20px;
+  padding: 10px 22px;
   background-color: #3b82f6;
   color: white;
   border: none;
-  padding: 12px 30px;
-  font-size: 1rem;
-  font-weight: 600;
   border-radius: 8px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease; /* Geçişlerin yumuşak olması için */
+  transition: transform 0.2s ease;
 }
 
-/* Fareyle butonun üzerine gelindiğinde (Hover efekti) */
 .hero-btn:hover {
-  background-color: #2563eb; /* Rengi biraz koyulaşsın */
-  transform: translateY(-2px); /* Hafif yukarı zıplama efekti */
+  transform: translateY(-2px);
+}
+
+/* Tech stack'i butonun altına tam genişlikte yerleştirir */
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px; /* Buton ile rozetler arası boşluk */
+}
+
+.tech-badge {
+  background-color: #eff6ff; /* Çok açık, yumuşak bir mavi arka plan */
+  color: #1d4ed8;            /* Canlı ve uyumlu bir mavi yazı rengi */
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid #bfdbfe; /* Arka plana uygun açık mavi çerçeve */
+  cursor: pointer;
+  transition: all 0.2s ease;  /* Geçişin yumuşak olması için */
+}
+
+.tech-badge:hover {
+  background-color: #dbeafe; /* Arka plan biraz daha koyulaşır */
+  color: #1e40af;            /* Yazı tonu koyulaşır */
+  transform: translateY(-3px); /* Yukarı doğru hafifçe kalkma efekti */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Derinlik hissi için hafif gölge */
+}
+.skills-title {
+  font-size: 0.85rem;          /* Boyutu küçülttük */
+  text-transform: uppercase;   /* Yazıyı tamamen BÜYÜK HARF yapar */
+  letter-spacing: 1.5px;       /* Harfler arasına boşluk ekler, çok şık bir detaydır */
+  color: #6b7280;              /* Sert siyah yerine yumuşak bir gri tonu */
+  font-weight: 600;            /* Okunabilir kalması için kalınlığı koruyoruz */
+  margin-top: 20px;            /* Buton ile arasına biraz nefes aldırıyoruz */
+  margin-bottom: 15px;         /* Rozetlerle arasını dengeliyoruz */
 }

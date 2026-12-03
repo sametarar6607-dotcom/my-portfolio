@@ -2,30 +2,40 @@
   <h2>Yaptığım Projeler</h2>
   <p class="section-subtitle">Geliştirdiğim ve üzerinde çalıştığım teknik çalışmalarım</p>
 
+  <!-- 🌟 1. FİLTRE ÇUBUĞU KARTLARIN DIŞINDA VE ÜSTÜNDE OLMALI -->
+  <div *ngIf="selectedTech" class="filter-info-bar">
+    <span>Şu an listelenen teknoloji: <strong>{{ selectedTech }}</strong></span>
+    <button (click)="clearFilter()" class="clear-btn">Filtreyi Temizle (Hepsini Göster)</button>
+  </div>
+
+  <!-- 🌟 2. PROJE KARTLARI LİSTESİ -->
   <div class="projects-grid">
-    <div class="project-card" *ngFor="let project of myProjects">
-      
+
+    <div class="project-card" *ngFor="let project of filteredProjects">
       <h3>{{ project.title }}</h3>
       <p class="short-desc">{{ project.shortDescription }}</p>
-      
-<div class="tech-tags">
-  <!-- [ngClass] sayesinde her teknolojiye adına uygun renk sınıfını otomatik atıyoruz -->
-  <span *ngFor="let tech of project.technologies" 
-        class="tag" 
-        [ngClass]="getTechClass(tech)">
-    {{ tech }}
-  </span>
-</div>
 
-      <button class="detail-btn" (click)="toggleProjectDetails(project)">
-        {{ project.isDetailVisible ? 'Detayları Gizle' : 'Detayları Göster' }}
-      </button>
+      <!-- Teknolojiler (Badge) -->
+      <div class="tech-container">
+        <span 
+          *ngFor="let tech of (project.technologies?.split ? project.technologies.split(',') : project.technologies || [])" 
+          (click)="filterByTech(tech.trim())" 
+          class="tech-badge">
+          {{ tech.trim() }}
+        </span>
+      </div>
 
-      <div class="hidden-details" *ngIf="project.isDetailVisible">
-        <h4>Proje Detayı:</h4>
+      <!-- 🌟 UZUN AÇIKLAMA: Tıklandığında butonun hemen üstünde belirir -->
+      <div *ngIf="project.isDetailVisible" class="long-desc">
         <p>{{ project.longDescription }}</p>
       </div>
 
+      <!-- 🌟 DETAY BUTONU: Hep kartın EN ALTINDA durur -->
+      <button (click)="toggleDetail(project)" class="detail-btn">
+        {{ project.isDetailVisible ? 'Detayları Gizle ▲' : 'Detayları Göster ▼' }}
+      </button>
+
     </div>
+
   </div>
 </div>

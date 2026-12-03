@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 export class ProjectService {
   private storageKey = 'my_portfolio_projects';
 
-  private defaultProjects = [
+  public defaultProjects = [
     {
       title: 'E-Ticaret Stok Yönetimi',
       shortDescription: 'Staj projem için hazırladığım, ürün stoklarını takip eden yönetim paneli.',

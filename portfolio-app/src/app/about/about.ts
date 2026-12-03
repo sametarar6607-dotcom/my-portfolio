@@ -16,24 +16,43 @@ export class AboutComponent {
   // Eğitim hayatın (Dizi olarak tutuyoruz ki HTML'de döngüyle basalım)
   educationList = [
     {
-      title:'Eğitim',
+      title:'Lise Eğitimi',
       school: 'Hüsniye Özdilek MTAL',
       years: '2022 - 2026',
       department: 'Yazılım Geliştirme',
-      
+      area:'Bilişim Teknolojileri',
+
+    },
+    {
+  title:'Önlisans Eğitimi',
+      school: 'Antalya Bilim Üniversitesi',
+      years: '2026 - Devam Ediyor',
+      department: 'Bilgisayar Programcılığı',
+      area:'Bilgisayar Teknolojileri Bölümü',
+
     }
   ];
 
   // Staj ve iş deneyimlerin
-  experienceList = [
-    {
-      title:'Deneyim',
-      company: 'Veboni Erp',
-      role: 'Web Geliştirici Stajyeri',
-      period: 'Mart 2026 - Devam Ediyor',
-      description: 'Kurumsal e-ticaret sistemlerinin yönetim panelleri üzerinde çalıştım. Web sitesi için sıfırdan dinamik bir stok yönetim modülü geliştirerek ürün ekleme, silme ve anlık miktar güncelleme işlemlerinin backend ve frontend entegrasyonlarını tamamladım.'
-    }
-  ];
+experienceList = [
+  {
+    title: 'Deneyim',
+    company: 'Veboni Erp',
+    role: 'Web Geliştirici Stajyeri',
+    period: 'Mart 2026 - Haziran 2026', // 🌟 Bugün bittiği için net tarihi çaktık
+    description: 'Staj programı kapsamında, e-ticaret platformları için dinamik bir stok yönetim paneli projesinde görev aldım. Projenin arayüz geliştirme ve API entegrasyon süreçlerini deneyimledim.' 
+  }
+];
+
+
+communicationList = [
+  {
+    title: 'İletişim',
+    phoneNo: '0 (545) 971 40 27',
+    E_Mail: 'sametarar6607@gmail.com', // 🌟 Bugün bittiği için net tarihi çaktık
+  }
+];
+
 //başlangıçta giriş sekmesi aktif olacak.
 activeTab: string = 'giris';
 }
