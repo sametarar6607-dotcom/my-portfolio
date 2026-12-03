@@ -20,6 +20,13 @@ export class ProjectService {
       longDescription: 'MIT App Inventor platformu üzerinden blok tabanlı kodlama ile bir mobil uygulama geliştirdim. Uygulama, telefonun kamerasını kullanarak anlık görüntü alıyor. Kullanıcı butona bastığında arka plandaki yapay zeka modeli görüntüyü analiz ediyor ve tespit edilen nesnenin adını ekranın altındaki etiket alanına anlık olarak yazdırıyor.',
       technologies: 'MIT App Inventor, Mobile Programming, AI Integration',
       isDetailVisible: false
+    },
+     {
+      title: 'Nem Ölçer',
+      shortDescription: 'toprağın nemini ve sıcaklığını ölçen devre',
+      longDescription: 'microbit ile yaptığım basit devre ile mit app inventor üzerinden yaptığım uygulamada nem ve sıcaklık verilerini ölçmeye çalıştığım proje',
+      technologies: 'MIT App Inventor, MICROBIT',
+      isDetailVisible: false
     }
   ];
 
