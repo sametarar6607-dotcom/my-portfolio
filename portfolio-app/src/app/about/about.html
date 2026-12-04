@@ -4,7 +4,7 @@
     <button [class.active]="activeTab === 'giris'" (click)="activeTab = 'giris'">Hakkımda</button>
     <button [class.active]="activeTab === 'egitim'" (click)="activeTab = 'egitim'">Eğitim</button>
     <button [class.active]="activeTab === 'deneyim'" (click)="activeTab = 'deneyim'">Deneyim</button>
-      <button [class.active]="activeTab === 'iletisim'" (click)="activeTab = 'deneyim'">İletişim</button>
+      <button [class.active]="activeTab === 'iletisim'" (click)="activeTab = 'iletisim'">İletişim</button>
 
   </div>
 
@@ -41,17 +41,17 @@
       </div>
     </div>
 
-     <div class="tab-panel" *ngIf="activeTab==='iletisim'">
-      <h3> İletişim Bilgilerim </h3>
-      <div class="experience-card" *ngFor="let item of experienceList">
-        <ul type="disc">
-          <li><strong>{{ item.company }}</strong> - <i>{{ item.role }}</i></li>
-          <ul type="circle">
-            <li>Dönem: {{ item.period }}</li>
-            <li>Açıklama: {{ item.description }}</li>
-          </ul>
-        </ul>
-      </div>
-    </div>
+<div class="tab-panel" *ngIf="activeTab==='iletisim'">
+  <h3>İletişim Bilgilerim</h3>
+  <div class="experience-card" *ngFor="let item of communicationList">
+    <ul type="disc">
+      <li><strong>{{ item.title }}</strong></li>
+      <ul type="circle">
+        <li>Telefon: <a href="tel:+905459714027"></a> {{ item.phoneNo }}</li>
+        <li>E-Posta:<a href="mailto:sametarar6607@gmail.com"> {{ item.E_Mail }}</a></li>
+      </ul>
+    </ul>
+  </div>
+</div>
 
   </div> </div>
