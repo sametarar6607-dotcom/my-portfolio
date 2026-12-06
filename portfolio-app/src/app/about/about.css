@@ -1,69 +1,118 @@
+/* =========================================================
+   1. MASAÜSTÜ TASARIMI (VARSAYILAN)
+   ========================================================= */
 .about-main-box {
-  display: flex;             /* Sol menü ve sağ içeriği yan yana dizer */
-  gap: 35px;                 /* Aralarındaki modern nefes boşluğu */
-  max-width: 850px;          /* İstediğin kompakt paragraf kutusu genişliği */
-  margin: 60px auto;         /* Üstten 60px boşluk bırakır, sağdan soldan otomatik ORTALAR */
-  padding: 30px;             /* Kutunun içindeki yazıların kenara yapışmasını engeller */
-  background-color: #ffffff; /* Kutunun içi bembeyaz olur */
-  border: 1px solid #e2e8f0; /* Hafif modern bir çerçeve */
-  border-radius: 16px;       /* Yumuşatılmış şık köşeler */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Sayfadan yukarıda duruyormuş hissi veren tatlı gölge */
+  display: flex;                /* Sol menü ve sağ içeriği yan yana dizer */
+  gap: 32px;                    /* İki sütun arasına 32px boşluk bırakır */
+  max-width: 900px;             /* Büyük ekranlarda kutunun aşırı yayılmasını önler */
+  margin: 40px auto 90px auto;  /* Üstten 40px, alttan sabit footer için 90px boşluk bırakır */
+  padding: 32px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;       /* Padding değerlerini kutu genişliğine dahil eder */
 }
 
-
-/* 2. SOL BUTON MENÜSÜ */
+/* Sol sekme butonları sütunu */
 .tabs-sidebar {
   display: flex;
-  flex-direction: column;    /* Butonları alt alta dizer */
-  gap: 10px;                 /* Butonların kendi arasındaki boşluk */
-  flex: 0 0 180px;           /* Sol menünün genişliğini 180 piksele sabitler */
+  flex-direction: column;       /* Masaüstünde butonları yukarıdan aşağıya dizer */
+  gap: 10px;
+  min-width: 190px;             /* Buton sütununun daralmasını engeller */
+  position: relative;
+  z-index: 10;                  /* Görünmez katmanların tıklamayı engellemesini önler */
 }
 
 .tabs-sidebar button {
-  background-color: #f8f9fa; /* Hafif grimsi soft arka plan */
+  padding: 12px 18px;
+  text-align: left;
+  background-color: #f8fafc;
   border: 1px solid #e2e8f0;
-  padding: 12px 16px;
+  border-radius: 10px;
   font-size: 0.95rem;
   font-weight: 500;
-  color: #4a5568;
-  text-align: left;          /* Yazıları sola yaslar */
-  border-radius: 8px;
+  color: #334155;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .tabs-sidebar button:hover {
-  background-color: #edf2f7;
-  transform: translateX(3px); /* Üzerine gelince çok hafif sağa kaysın (şovalye efekti) */
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
 }
 
-/* AKTİF BUTON: O an seçili olan butonun tasarımı */
+/* Seçili olan aktif sekme stili */
 .tabs-sidebar button.active {
   background-color: #ffffff;
-  color: #3182ce;            /* Modern portfolyo mavisi */
-  border-color: #3182ce;
+  color: #2563eb;
+  border-color: #2563eb;
   font-weight: 600;
 }
 
-/* 3. SAĞ İÇERİK ALANI */
+/* Sağ içerik alanı */
 .tabs-content-area {
-  flex: 1;                   /* Sol menüden kalan tüm yatay genişliği kaplar */
+  flex: 1;                      /* Kalan tüm genişliği kaplar */
+  min-width: 0;                 /* Flexbox içinde uzun metinlerin kutuyu sağa itmesini engeller */
 }
 
 .tab-panel h3 {
   margin-top: 0;
-  font-size: 1.4rem;
-  color: #1a202c;
-  border-bottom: 2px solid #edf2f7; /* Başlığın altına şık bir çizgi */
-  padding-bottom: 10px;
-  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #0f172a;
+  font-size: 1.35rem;
 }
 
-/* Kartların alt alta binişmesini engelleme */
-.education-card, .experience-card {
-  margin-bottom: 25px;
+.tab-panel p,
+.tab-panel li {
+  color: #475569;
+  line-height: 1.65;
+  overflow-wrap: anywhere;      /* Uzun e-posta ve linklerin sağ kenardan taşmasını keser */
 }
-.tab-panel p {
-  line-height: 1.6;
-  color: #4a5568;
+
+.tab-panel a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.tab-panel a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   2. MOBİL EKRAN KURALLARI (768px VE ALTI TELEFONLAR)
+   ========================================================= */
+@media (max-width: 768px) {
+  .about-main-box {
+    flex-direction: column;     /* KRİTİK: Yan yana dizilimi bozup butonlar ve içeriği alt alta alır */
+    width: 92%;                 /* Ekranın %92'sini kaplar, sağdan-soldan %4 nefes payı bırakır */
+    margin: 20px auto 90px auto;
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .tabs-sidebar {
+    display: grid;              /* 4 butonu alt alta uzatmak yerine ızgaraya çevirir */
+    grid-template-columns: 1fr 1fr; /* 2 üstte, 2 altta olacak şekilde eşit böler */
+    min-width: 100%;            /* Masaüstündeki 190px sabit genişlik kuralını sıfırlar */
+    gap: 8px;
+    z-index: 20;                /* Telefonda dokunmatik katmanı en üste taşır */
+  }
+
+  .tabs-sidebar button {
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 0.9rem;
+    touch-action: manipulation; /* Mobil tarayıcılarda dokunma gecikmesini kaldırır */
+  }
+
+  .tabs-content-area {
+    width: 100%;                /* Yazı alanını tam kutu genişliğine yayar */
+  }
+
+  /* Mobilde iç içe listelerin (ul) soldan fazla boşluk bırakıp metni daraltmasını önler */
+  .tab-panel ul {
+    padding-left: 18px;
+  }
 }

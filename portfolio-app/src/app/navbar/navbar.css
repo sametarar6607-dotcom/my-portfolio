@@ -85,3 +85,30 @@
 .nav-item.active::after {
   width: 100%;
 }
+
+@media (max-width: 768px) {
+  .custom-navbar {
+    padding: 12px 0; /* Telefonda üst-alt boşluğu daraltıp yer kazandırır */
+  }
+
+  .navbar-container {
+    flex-direction: column; /* Logoyu üste, linkleri hemen altına alır */
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .navbar-logo {
+    font-size: 1.4rem;
+  }
+
+  .navbar-links {
+    width: 100%;
+    justify-content: center; /* Linkleri ekranın ortasına dengeli yayar */
+    gap: 20px;               /* Masaüstündeki 32px boşluğu daraltır */
+  }
+
+  .nav-item {
+    font-size: 0.92rem;
+    white-space: nowrap;     /* "Ana Sayfa" yazısının iki satıra bölünmesini engeller */
+  }
+}
